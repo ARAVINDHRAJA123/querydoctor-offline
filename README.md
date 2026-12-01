@@ -5,7 +5,7 @@
 [![No server](https://img.shields.io/badge/Backend-None-10b981?style=for-the-badge&logo=googlecloud&logoColor=white)](#how-it-works)
 [![Pyodide](https://img.shields.io/badge/Runtime-Pyodide_(Python_in_WASM)-4285F4?style=for-the-badge&logo=python&logoColor=white)](https://pyodide.org)
 
-A companion to [QueryDoctor](https://github.com/ARAVINDHRAJA123/querydoctor), built to
+A companion to [QueryDoctor](https://querydoctor-616665622891.asia-south1.run.app), built to
 answer one question: **how much of a SQL checker can run with literally no backend at all?**
 
 sqlglot (the same parser QueryDoctor's server uses) is pure Python, so it runs unmodified
@@ -48,4 +48,4 @@ flowchart LR
 ---
 
 Built by [Aravindhraja R](https://github.com/ARAVINDHRAJA123) · full-featured version:
-[QueryDoctor](https://github.com/ARAVINDHRAJA123/querydoctor)
+[QueryDoctor](https://querydoctor-616665622891.asia-south1.run.app)
