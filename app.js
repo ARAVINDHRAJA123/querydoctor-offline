@@ -32,7 +32,7 @@ def check(sql, dialect):
                 findings.append(("medium", "SELECT * used", "Selecting every column costs more than you need on columnar warehouses."))
                 break
         for j in tree.find_all(sqlglot.exp.Join):
-            if (j.kind or "").upper() != "CROSS" and not j.args.get("on") and not j.args.get("using"):
+            if not j.args.get("on") and not j.args.get("using"):
                 findings.append(("high", "JOIN without ON condition", "Behaves like a cross join and multiplies rows."))
         for d in tree.find_all(sqlglot.exp.Delete):
             if not d.args.get("where"):
