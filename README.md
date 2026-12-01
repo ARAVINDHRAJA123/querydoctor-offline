@@ -49,3 +49,18 @@ flowchart LR
 
 Built by [Aravindhraja R](https://github.com/ARAVINDHRAJA123) · full-featured version:
 [QueryDoctor](https://querydoctor-616665622891.asia-south1.run.app)
+
+---
+
+## Testing & CI
+
+```bash
+node --check app.js
+python3 -m unittest discover -s tests -v
+```
+
+Includes GitHub Actions CI (`.github/workflows/ci.yml`), GitHub Pages auto-deploy (`.github/workflows/pages.yml`), and `AGENTS.md`.
+
+## License
+
+[MIT](LICENSE)
