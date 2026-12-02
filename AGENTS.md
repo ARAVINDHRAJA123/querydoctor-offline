@@ -10,3 +10,4 @@
 - **Static app:** `index.html` + `app.js`.
 - **Tests:** `python3 -m unittest discover -s tests -v` and `node --check app.js`.
 - **CI & Pages:** `.github/workflows/ci.yml` and `.github/workflows/pages.yml`.
+- **Skill Playbook:** `.github/skills/querydoctor-offline/SKILL.md`, mirrored to `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex). Keep the three copies identical.

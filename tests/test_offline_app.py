@@ -57,6 +57,21 @@ class TestQueryDoctorOffline(unittest.TestCase):
         self.assertIn("SELECT * used", titles)
         self.assertIn("JOIN without ON condition", titles)
 
+        # Intentional cross joins and UNNEST / linked comma joins are not flagged
+        for sql in (
+            "SELECT x FROM t, UNNEST(t.arr) AS x",
+            "SELECT x FROM t CROSS JOIN UNNEST(t.arr) x",
+            "SELECT a FROM t CROSS JOIN u",
+            "SELECT a FROM t NATURAL JOIN u",
+            "SELECT a FROM t, u WHERE t.id = u.id",
+        ):
+            join_titles = [f[1] for f in check(sql, "bigquery")["findings"] if "join" in f[1].lower()]
+            self.assertEqual(join_titles, [], sql)
+        self.assertIn(
+            "Comma join without WHERE condition",
+            [f[1] for f in check("SELECT a FROM t, u", "bigquery")["findings"]],
+        )
+
         # DELETE without WHERE
         danger = check("DELETE FROM orders", "postgres")
         self.assertTrue(danger["valid"])
